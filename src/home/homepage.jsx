@@ -1,38 +1,28 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { FaGithub, FaLinkedin, FaFacebook, FaWhatsapp } from 'react-icons/fa';
-import { SiReact, SiFlutter, SiFirebase, SiAndroidstudio } from 'react-icons/si';
+import { QRCodeSVG } from 'qrcode.react';
+import Barcode from 'react-barcode';
 
 import About from '../components/aboutpage/about';
 import Skills from '../components/skillpage/skill';
-import './homepage.scss';
-import port from '/images/fb.jpg';
 import ServicePage from '../components/service/servicepage';
 import PortfolioPage from '../components/portfolio/portfoliopage';
 import TestimonialsPage from '../components/testimonial/testimonial-page';
 import ContactPage from '../components/contact/contactpage';
 import Footer from '../components/footer/footerpage';
+import './homepage.scss';
+import port from '/images/fb.jpg';
+
 import AmbientBackground from '../components/particles-background';
-// ^ adjust this import path to wherever you place ambient-background.jsx
 
 const ROLES = ['Web Apps', 'Mobile Apps', 'Brand Content', 'UI/UX', 'Freelance Work'];
+const PORTFOLIO_URL = 'https://sumitshresthanp.vercel.app/';
+const ID_NUMBER = 'SS-2025';
 
-// Icon-font badges instead of image files — these always render crisply
-// at any size and never show up broken like a missing/low-res PNG would.
-const STACK = [
-  { name: 'React', Icon: SiReact, color: '#61DAFB' },
-  { name: 'Flutter', Icon: SiFlutter, color: '#54C5F8' },
-  { name: 'Firebase', Icon: SiFirebase, color: '#FFCA28' },
-  { name: 'Android', Icon: SiAndroidstudio, color: '#3DDC84' },
-];
-
-// Types out each role, pauses, deletes, moves to the next — a small
-// crafted detail instead of a plain fade/swap. Falls back to a plain
-// interval swap (no per-letter animation) when the user prefers reduced
-// motion.
 const useTypewriter = (words, { typeSpeed = 70, deleteSpeed = 40, pause = 1400 } = {}) => {
   const [index, setIndex] = useState(0);
   const [text, setText] = useState('');
-  const [phase, setPhase] = useState('typing'); // typing | pausing | deleting
+  const [phase, setPhase] = useState('typing'); 
   const reduceMotionRef = useRef(false);
 
   useEffect(() => {
@@ -77,8 +67,9 @@ const LandingPage = () => {
   const sectionRefs = useRef({});
   const roleText = useTypewriter(ROLES);
 
-  // 3D tilt state for the hero photo — follows the cursor
+  // Cursor-follow tilt state for the ID card
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [isFlipped, setIsFlipped] = useState(false);
   const heroImageRef = useRef(null);
 
   // ---- background music ----
@@ -96,10 +87,17 @@ const LandingPage = () => {
     const rect = el.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: py * -10, y: px * 10 });
+    setTilt({ x: py * -8, y: px * 14 });
   }, []);
 
   const handleHeroMouseLeave = useCallback(() => setTilt({ x: 0, y: 0 }), []);
+
+  const handleCardKeyDown = useCallback((e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setIsFlipped((f) => !f);
+    }
+  }, []);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -182,7 +180,7 @@ const LandingPage = () => {
 
   return (
     <div className="landing-page">
-      
+
       <audio ref={audioRef} src="/audio/music.mp3" loop preload="auto" />
 
       <div className="hero-backdrop">
@@ -249,28 +247,119 @@ const LandingPage = () => {
             </p>
           </header>
 
+          {/* ---- hanging, dropping, flippable ID card ---- */}
           <div
             className="hero-image"
             ref={heroImageRef}
             onMouseMove={handleHeroMouseMove}
             onMouseLeave={handleHeroMouseLeave}
           >
-            <div className="hero-image-inner" style={{ '--rx': `${tilt.x}deg`, '--ry': `${tilt.y}deg` }}>
-              <div className="glow-ring" />
-              <img src={port} alt="Sumit Shrestha" className="hero-img" />
-            </div>
-
-            {/* Stack badges replace the old orbiting logo images — icon
-                fonts always render cleanly, unlike PNGs that may be
-                missing or low quality. */}
-            <div className="stack-badges">
-              {STACK.map(({ name, Icon, color }) => (
-                <span className="stack-badge" key={name} style={{ '--badge-color': color }}>
-                  <Icon />
-                  <span className="stack-badge-label">{name}</span>
+            <div className="id-card-rig">
+              <div className="lanyard" aria-hidden="true">
+                <span className="lanyard-mount" />
+                <span className="lanyard-strap">
+                  <span className="lanyard-strap-text">
+                    SUMIT SHRESTHA &nbsp;•&nbsp; SUMIT SHRESTHA &nbsp;•&nbsp; SUMIT SHRESTHA &nbsp;•&nbsp;
+                  </span>
                 </span>
-              ))}
+                <span className="lanyard-dring" />
+                <svg className="lanyard-clip" viewBox="0 0 40 64" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="clipMetal" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#f4f6fa" />
+                      <stop offset="45%" stopColor="#aab1c0" />
+                      <stop offset="55%" stopColor="#7d8494" />
+                      <stop offset="100%" stopColor="#c7ccd6" />
+                    </linearGradient>
+                  </defs>
+                  {/* swivel barrel */}
+                  <rect x="12" y="0" width="16" height="18" rx="6" fill="url(#clipMetal)" />
+                  {/* lobster-clasp hook body */}
+                  <path
+                    d="M20 14 C 9 16, 6 28, 10 38 C 12 44, 19 47, 23 43"
+                    fill="none"
+                    stroke="url(#clipMetal)"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                  />
+                  {/* spring-gate tab */}
+                  <rect x="17" y="18" width="6" height="14" rx="2.5" fill="url(#clipMetal)" opacity="0.9" />
+                </svg>
+              </div>
+
+              {/* one-shot fall + 3D tumble, separate from the rope's stretch
+                  and from the rig's continuous swing so all three can be
+                  timed independently */}
+              <div className="id-card-drop">
+                <div
+                  className="id-card-wrapper"
+                  style={{ '--rx': `${tilt.x}deg`, '--ry': `${tilt.y}deg` }}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setIsFlipped((f) => !f)}
+                  onKeyDown={handleCardKeyDown}
+                  aria-pressed={isFlipped}
+                  aria-label="Flip ID card"
+                >
+                  <div className={`id-card ${isFlipped ? 'is-flipped' : ''}`}>
+                    <div className="id-card-face id-card-front">
+                    <span className="id-card-punch" />
+                    <span className="id-card-org">Sumit Shrestha</span>
+                    <div className="id-card-photo">
+                      <img src={port} alt="Sumit Shrestha" />
+                    </div>
+                    <p className="id-card-title">Full-stack &amp; Mobile Developer</p>
+
+                    <div className="id-card-meta">
+                      <span className="id-card-id-no">ID&nbsp;{ID_NUMBER}</span>
+                      <span className="id-card-status">
+                        <i className="id-card-status-dot" />
+                        Active
+                      </span>
+                    </div>
+
+                    <div className="id-card-sig">
+                      <span className="id-card-sig-name">Sumit Shrestha</span>
+                      <span className="id-card-sig-label">Signature</span>
+                    </div>
+
+                    <span className="id-card-hint">Tap to flip</span>
+                  </div>
+
+                  <div className="id-card-face id-card-back">
+                    <span className="id-card-punch" />
+                    <span className="id-card-org">Sumit Shrestha</span>
+
+                    <div className="id-card-qr">
+                      <QRCodeSVG
+                        value={PORTFOLIO_URL}
+                        size={104}
+                        bgColor="transparent"
+                        fgColor="#0b1220"
+                        level="M"
+                        includeMargin={false}
+                      />
+                    </div>
+
+                    <div className="id-card-barcode">
+                      <Barcode
+                        value={ID_NUMBER}
+                        format="CODE128"
+                        width={1.4}
+                        height={34}
+                        background="transparent"
+                        lineColor="#edeff4"
+                        displayValue={false}
+                        margin={0}
+                      />
+                    </div>
+                    <p className="id-card-location">Kathmandu, NP</p>
+                    <span className="id-card-hint">Tap to flip back</span>
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
           </div>
         </div>
 
@@ -278,8 +367,7 @@ const LandingPage = () => {
           <span className="scroll-cue-line" />
         </button>
       </div>
-
-      <section id="about" ref={setSectionRef('about')}>
+ <section id="about" ref={setSectionRef('about')}>
         <About />
       </section>
 
