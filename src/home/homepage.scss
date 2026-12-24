@@ -1,0 +1,875 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Dancing+Script:wght@600;700&display=swap');
+
+$bg-ink: #0b1220;
+$bg-surface: #121b2e;
+$accent-amber: #e8a34d;
+$accent-teal: #52c7b8;
+$text-light: #edeff4;
+$text-muted: #93a0b7;
+
+$font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
+$font-body: 'Inter', -apple-system, sans-serif;
+$font-mono: 'JetBrains Mono', 'Courier New', monospace;
+$font-script: 'Dancing Script', cursive;
+
+$radius-lg: 20px;
+$shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+$transition-normal: 0.3s ease;
+$transition-fast: 0.15s ease;
+
+$spacing-sm: 12px;
+$spacing-md: 20px;
+$spacing-lg: 32px;
+$spacing-xl: 56px;
+$lanyard-length: 130px;
+$drop-distance: $lanyard-length;
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.landing-page {
+  width: 100vw;
+  min-height: 100vh;
+  background: $bg-ink;
+  color: $text-light;
+  font-family: $font-body;
+  animation: fadeIn 1s ease-out;
+
+  .hero-backdrop {
+    position: relative;
+    padding-top: 9%;
+    background: radial-gradient(ellipse at top, $bg-surface 0%, $bg-ink 60%);
+    overflow: hidden;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 100px;
+    max-width: 1200px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: slideUpFadeIn 1s ease-out 0.3s forwards;
+
+    @keyframes slideUpFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    $drop-time: 1.4s;
+
+    .hero-image {
+      position: relative;
+      width: 260px;
+      flex-shrink: 0;
+      margin-top: 2%;
+      display: flex;
+      justify-content: center;
+      perspective: 1600px;
+
+      // room above the card for the lanyard to run and swing in
+      padding-top: $lanyard-length + 16px;
+    }
+
+    .id-card-rig {
+      position: relative;
+      transform-style: preserve-3d;
+      transform-origin: top center;
+      animation: lanyardSwing 4.8s ease-in-out #{$drop-time} infinite;
+    }
+
+    .hero-image:hover .id-card-rig,
+    .hero-image:focus-within .id-card-rig {
+      animation-play-state: paused;
+    }
+
+    @keyframes lanyardSwing {
+      0%,
+      100% {
+        transform: rotate(-4deg);
+      }
+      50% {
+        transform: rotate(4deg);
+      }
+    }
+
+    // Card starts bunched right at the mount — the rope fully squeezed/
+    // gathered, as if held in your hand — pauses there for a beat, then
+    // is let go: it falls the length of the rope, overshoots, and rings
+    // out in a decaying, vibrating oscillation before settling, the way a
+    // real elastic cord does when you drop something on it.
+    .id-card-drop {
+      transform-style: preserve-3d;
+      animation: cardThrow #{$drop-time} cubic-bezier(0.3, 0.1, 0.2, 1) both;
+    }
+
+    @keyframes cardThrow {
+      0% {
+        transform: translateY(-#{$drop-distance}) translateZ(-70px) rotateX(22deg) rotateY(-10deg) rotateZ(-5deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      // held squeezed at the mount for a beat before release
+      22% {
+        transform: translateY(-#{$drop-distance}) rotateZ(-4deg);
+      }
+      // free fall + first landing, with a little 3D roll on the way down
+      46% {
+        transform: translateY(0) translateZ(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+      }
+      // decaying, vibrating rebound — each swing roughly half the last
+      55% {
+        transform: translateY(34px) rotateZ(3deg);
+      }
+      64% {
+        transform: translateY(-17px) rotateZ(-2.5deg);
+      }
+      72% {
+        transform: translateY(9px) rotateZ(1.5deg);
+      }
+      80% {
+        transform: translateY(-4px) rotateZ(-1deg);
+      }
+      88% {
+        transform: translateY(2px) rotateZ(0.5deg);
+      }
+      94% {
+        transform: translateY(-1px);
+      }
+      100% {
+        transform: translateY(0) rotateZ(0deg);
+        opacity: 1;
+      }
+    }
+
+    // The rope mirrors the card's motion: fully squeezed/compressed while
+    // it's held at the mount, then it snaps out to full (and briefly
+    // beyond-full) length the instant it's released, and rings through the
+    // same decaying oscillation as the card before settling at rest length.
+    @keyframes ropeSqueeze {
+      0% {
+        transform: scaleY(0.04) rotate(0deg);
+        opacity: 0.4;
+      }
+      10% {
+        opacity: 1;
+      }
+      22% {
+        transform: scaleY(0.04) rotate(3deg);
+      }
+      46% {
+        transform: scaleY(1) rotate(0deg);
+      }
+      55% {
+        transform: scaleY(1.23) rotate(-4deg);
+      }
+      64% {
+        transform: scaleY(0.89) rotate(3deg);
+      }
+      72% {
+        transform: scaleY(1.06) rotate(-2deg);
+      }
+      80% {
+        transform: scaleY(0.97) rotate(1deg);
+      }
+      88% {
+        transform: scaleY(1.01) rotate(-0.5deg);
+      }
+      94% {
+        transform: scaleY(0.99);
+      }
+      100% {
+        transform: scaleY(1) rotate(0deg);
+      }
+    }
+
+    .lanyard {
+      position: absolute;
+      top: -#{$lanyard-length};
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 0;
+
+      // fixed point the rope hangs from — this never moves, so the strap
+      // stretching below it is what visibly connects the fall to the mount
+      .lanyard-mount {
+        width: 10px;
+        height: 10px;
+        margin-bottom: -3px;
+        border-radius: 50%;
+        background: $text-muted;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+        z-index: 2;
+      }
+
+      .lanyard-strap {
+        position: relative;
+        width: 30px;
+        height: $lanyard-length;
+        overflow: hidden;
+        transform-origin: top center;
+        animation: ropeSqueeze #{$drop-time} cubic-bezier(0.3, 0.1, 0.2, 1) both;
+        background: $accent-amber;
+        border-radius: 3px 3px 0 0;
+        box-shadow: $shadow-lg;
+
+        .lanyard-strap-text {
+          position: absolute;
+          top: 8px;
+          left: 50%;
+          transform: translateX(-50%);
+          writing-mode: vertical-rl;
+          text-orientation: mixed;
+          font-family: $font-mono;
+          font-size: 0.6rem;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          color: rgba($bg-ink, 0.75);
+          white-space: nowrap;
+        }
+      }
+
+      // small metal ring the strap threads through before the swivel clip
+      .lanyard-dring {
+        width: 16px;
+        height: 16px;
+        margin-top: -1px;
+        border-radius: 50%;
+        background: transparent;
+        border: 3px solid;
+        border-image: linear-gradient(135deg, #f4f6fa, #9aa3b5 45%, #6d7484 55%, #d7dce6) 1;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+      }
+
+      .lanyard-clip {
+        width: 30px;
+        height: 46px;
+        margin-top: -3px;
+        overflow: visible;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+      }
+    }
+
+    .id-card-wrapper {
+      display: block;
+      width: 240px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      perspective: 1400px;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.2s ease-out;
+
+      &:focus-visible {
+        outline: 2px solid $accent-amber;
+        outline-offset: 6px;
+        border-radius: $radius-lg;
+      }
+    }
+
+    .id-card {
+      position: relative;
+      width: 240px;
+      height: 350px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
+
+      &.is-flipped {
+        transform: rotateY(180deg);
+      }
+    }
+
+    .id-card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      backface-visibility: hidden;
+      border-radius: $radius-lg;
+      background: linear-gradient(160deg, lighten($bg-surface, 3%), $bg-surface 60%);
+      border: 1px solid rgba($text-light, 0.08);
+      box-shadow: $shadow-lg;
+      padding: 26px 18px 18px;
+      text-align: center;
+    }
+
+    .id-card-back {
+      transform: rotateY(180deg);
+    }
+
+    .id-card-punch {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 10px;
+      border-radius: 6px;
+      background: $bg-ink;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    .id-card-org {
+      font-family: $font-mono;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: $accent-teal;
+      margin-top: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba($text-light, 0.12);
+      width: 100%;
+    }
+
+    // ---- front ----
+    .id-card-photo {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 16px 0 10px;
+      border: 2px solid rgba($accent-amber, 0.5);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+    }
+
+    .id-card-title {
+      font-size: 0.82rem;
+      color: $text-muted;
+      margin: 0 0 16px;
+      line-height: 1.4;
+    }
+
+    .id-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-family: $font-mono;
+      font-size: 0.68rem;
+      color: $text-muted;
+      padding-bottom: 14px;
+
+      .id-card-id-no {
+        letter-spacing: 0.04em;
+      }
+
+      .id-card-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: $accent-teal;
+
+        .id-card-status-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: $accent-teal;
+          box-shadow: 0 0 0 0 rgba($accent-teal, 0.6);
+          animation: pulseDot 2s ease-out infinite;
+        }
+      }
+    }
+
+    .id-card-sig {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px dashed rgba($text-light, 0.12);
+      width: 100%;
+
+      .id-card-sig-name {
+        display: block;
+        font-family: $font-script;
+        font-size: 1.5rem;
+        color: $text-light;
+        line-height: 1;
+      }
+
+      .id-card-sig-label {
+        display: block;
+        margin-top: 4px;
+        font-family: $font-mono;
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: $text-muted;
+      }
+    }
+
+    // ---- back ----
+    .id-card-qr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 116px;
+      height: 116px;
+      margin-top: 20px;
+      padding: 6px;
+      background: $text-light;
+      border-radius: 6px;
+
+      svg {
+        display: block;
+      }
+    }
+
+    .id-card-barcode {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin-top: 18px;
+
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+    }
+
+    .id-card-location {
+      margin: 14px 0 0;
+      font-size: 0.78rem;
+      color: $text-muted;
+    }
+
+    .id-card-hint {
+      font-family: $font-mono;
+      font-size: 0.6rem;
+      color: $text-muted;
+      margin-top: auto;
+      padding-top: 12px;
+      opacity: 0.7;
+    }
+
+    @media screen and (max-width: 868px) {
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+
+      .hero-image {
+        order: 2;
+        width: 100%;
+        margin-bottom: 2rem;
+      }
+    }
+
+    // ---------------------------- copy column ----------------------------
+    .hero-section {
+      min-height: calc(78vh - 80px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 $spacing-lg;
+      margin-bottom: 60px;
+      max-width: 720px;
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba($accent-teal, 0.35);
+        background: rgba($accent-teal, 0.08);
+        color: $accent-teal;
+        font-family: $font-mono;
+        font-size: 0.78rem;
+        letter-spacing: 0.02em;
+        margin-bottom: $spacing-md;
+        opacity: 0;
+        animation: fadeIn 0.5s ease-out 0.4s forwards;
+
+        .status-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: $accent-teal;
+          box-shadow: 0 0 0 0 rgba($accent-teal, 0.6);
+          animation: pulseDot 2s ease-out infinite;
+        }
+      }
+
+      @keyframes pulseDot {
+        0% {
+          box-shadow: 0 0 0 0 rgba($accent-teal, 0.5);
+        }
+        70% {
+          box-shadow: 0 0 0 7px rgba($accent-teal, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba($accent-teal, 0);
+        }
+      }
+
+      .eyebrow {
+        font-family: $font-mono;
+        font-size: 0.9rem;
+        color: $accent-amber;
+        margin: 0 0 $spacing-sm;
+        opacity: 0;
+        animation: fadeIn 0.5s ease-out 0.55s forwards;
+      }
+
+      h1 {
+        font-family: $font-display;
+        font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+        font-weight: 600;
+        margin: 0 0 $spacing-md;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        color: $text-light;
+        opacity: 0;
+        animation: fadeIn 0.5s ease-out 0.7s forwards;
+
+        span[role='img'] {
+          display: inline-block;
+          margin-left: 10px;
+          animation: wave 2s infinite;
+          transform-origin: 70% 70%;
+        }
+      }
+
+      .skills-container {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: $spacing-md;
+        opacity: 0;
+        animation: fadeIn 0.5s ease-out 0.9s forwards;
+
+        .type-label {
+          font-family: $font-body;
+          font-size: clamp(1.1rem, 2vw, 1.4rem);
+          color: $text-muted;
+        }
+
+        .changing-skill {
+          margin: 0;
+          font-family: $font-mono;
+          font-weight: 500;
+          font-size: clamp(1.1rem, 2vw, 1.4rem);
+          color: $accent-amber;
+          white-space: nowrap;
+
+          .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            margin-left: 3px;
+            background: $accent-amber;
+            vertical-align: -0.15em;
+            animation: blink 1s step-end infinite;
+          }
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .tagline {
+        font-size: clamp(1rem, 1.7vw, 1.15rem);
+        line-height: 1.6;
+        margin-bottom: $spacing-xl;
+        color: $text-muted;
+        max-width: 520px;
+        opacity: 0;
+        animation: fadeIn 0.5s ease-out 1.1s forwards;
+      }
+
+      .buttons {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        opacity: 0;
+        animation: fadeIn 0.5s ease-out 1.3s forwards;
+
+        .hello-button {
+          padding: 16px 22px;
+          background: $accent-amber;
+          color: $bg-ink;
+          font-family: $font-body;
+          font-size: 1.05rem;
+          font-weight: 700;
+          cursor: pointer;
+          border: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          transition: $transition-normal;
+          border-radius: 14px;
+          text-decoration: none;
+
+          .button-arrow {
+            width: 18px;
+            height: 18px;
+            transition: $transition-normal;
+          }
+
+          &:hover {
+            background: $text-light;
+            transform: translateY(-2px);
+
+            .button-arrow {
+              transform: translateX(3px);
+            }
+          }
+        }
+
+        .work {
+          color: $text-light;
+          text-decoration: none;
+          transition: $transition-normal;
+          position: relative;
+          font-size: 1.05rem;
+          font-weight: 700;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+
+          .work-arrow {
+            width: 16px;
+            height: 16px;
+            transition: $transition-normal;
+          }
+
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: $accent-teal;
+            transition: $transition-normal;
+          }
+
+          &:hover {
+            color: $accent-teal;
+
+            .work-arrow {
+              transform: translateX(3px) rotate(45deg);
+            }
+
+            &::after {
+              width: 100%;
+            }
+          }
+        }
+      }
+
+      .social {
+        padding-top: 60px;
+        font-size: clamp(0.95rem, 2vw, 1.1rem);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: $text-muted;
+        opacity: 0;
+        animation: fadeIn 0.5s ease-out 1.5s forwards;
+
+        .social-icons {
+          display: flex;
+          gap: 12px;
+
+          a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            transition: all $transition-normal ease;
+            background: rgba($text-light, 0.06);
+
+            &:nth-child(1):hover {
+              background: #333;
+              .social-icon {
+                color: white;
+              }
+            }
+            &:nth-child(2):hover {
+              background: #0077b5;
+              .social-icon {
+                color: white;
+              }
+            }
+            &:nth-child(3):hover {
+              background: #4267b2;
+              .social-icon {
+                color: white;
+              }
+            }
+            &:nth-child(4):hover {
+              background: #25d366;
+              .social-icon {
+                color: white;
+              }
+            }
+
+            &:hover {
+              transform: translateY(-3px);
+            }
+
+            &:focus-visible {
+              outline: 2px solid $accent-amber;
+              outline-offset: 2px;
+            }
+          }
+
+          .social-icon {
+            font-size: 1.1rem;
+            color: $text-muted;
+            transition: $transition-fast;
+          }
+        }
+      }
+    }
+  }
+
+  // ------------------------------ scroll cue ------------------------------
+  .scroll-cue {
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin: 0 auto $spacing-lg;
+    width: 22px;
+    height: 36px;
+    border: 2px solid rgba($text-light, 0.25);
+    border-radius: 12px;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+
+    .scroll-cue-line {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      width: 3px;
+      height: 8px;
+      background: $accent-amber;
+      border-radius: 2px;
+      transform: translateX(-50%);
+      animation: scrollCue 1.8s ease-in-out infinite;
+    }
+
+    &:hover {
+      border-color: $accent-amber;
+    }
+  }
+
+  @keyframes scrollCue {
+    0% {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+    70% {
+      transform: translate(-50%, 12px);
+      opacity: 0;
+    }
+    100% {
+      transform: translate(-50%, 0);
+      opacity: 0;
+    }
+  }
+}
+
+@keyframes wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(14deg);
+  }
+  30% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+  70% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page {
+    .id-card-rig,
+    .id-card-drop,
+    .lanyard-strap {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    .id-card-wrapper {
+      transition: none;
+    }
+    .id-card {
+      transition: none;
+    }
+    .cursor {
+      animation: none;
+      opacity: 1;
+    }
+    .scroll-cue-line {
+      animation: none;
+    }
+  }
+}

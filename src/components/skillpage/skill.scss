@@ -1,0 +1,610 @@
+// Same token set as homepage.scss / about.scss — pull into a shared
+// _tokens.scss partial once you're happy with the direction.
+$bg-ink: #0b1220;
+$bg-surface: #121b2e;
+$bg-surface-2: #17223a;
+$accent-amber: #e8a34d;
+$accent-teal: #52c7b8;
+$text-light: #edeff4;
+$text-muted: #93a0b7;
+
+$font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
+$font-body: 'Inter', -apple-system, sans-serif;
+$font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+$radius-lg: 20px;
+$radius-md: 14px;
+$shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+$transition-normal: 0.3s ease;
+
+.skills-page {
+  padding: 6rem 4rem;
+  display: flex;
+  justify-content: center;
+  background-color: $bg-ink;
+  color: $text-light;
+  font-family: $font-body;
+
+  .skills-section {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 1.2s ease-out;
+  }
+
+  .fade-in {
+    opacity: 1;
+  }
+
+  .skill-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 4rem;
+
+    .skills-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 420px;
+      margin-top: 20px;
+
+      .eyebrow {
+        font-family: $font-mono;
+        font-size: 0.85rem;
+        color: $accent-amber;
+        margin: 0 0 10px;
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+        &.fade-in {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .skills-heading {
+        font-size: clamp(2.2rem, 4vw, 3rem);
+        font-family: $font-display;
+        font-weight: 600;
+        line-height: 1.15;
+        margin: 0 0 1.25rem;
+        color: $text-light;
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
+
+        &.fade-in {
+          opacity: 1;
+          transform: translateX(0);
+        }
+
+        .heading-line {
+          position: relative;
+          display: inline-block;
+          color: $accent-amber;
+
+          .heading-underline {
+            position: absolute;
+            left: 100%;
+            bottom: 0.25em;
+            width: 70px;
+            height: 2px;
+            background: $accent-teal;
+            margin-left: 10px;
+          }
+        }
+      }
+
+      .expert {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: $text-muted;
+        margin: 0 0 1.75rem;
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+
+        &.fade-in {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .certificate {
+        padding: 16px 22px;
+        background-color: $accent-amber;
+        color: $bg-ink;
+        font-family: $font-body;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: $transition-normal;
+        border-radius: $radius-md;
+        opacity: 0;
+        transform: translateX(-30px);
+
+        &.fade-in {
+          opacity: 1;
+          transform: translateX(0);
+          transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s, background-color $transition-normal;
+        }
+
+        .cert-icon {
+          width: 18px;
+          height: 18px;
+          transition: $transition-normal;
+        }
+
+        &:hover {
+          background-color: $text-light;
+          transform: translateY(-2px);
+
+          .cert-icon {
+            transform: translateX(3px);
+          }
+        }
+      }
+    }
+
+    .right-section {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 600px;
+      margin-top: 8px;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+
+      &.fade-in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .skill-buttons {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 32px;
+  background: rgba($text-light, 0.04);
+  border: 1px solid rgba($text-light, 0.08);
+  border-radius: 999px;
+  width: fit-content;
+  position: relative;
+
+  .tab-highlight {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+
+  width: 120px;
+  height: calc(100% - 12px);
+
+  background: $accent-teal;
+  border-radius: 999px;
+
+  z-index: 0;
+
+  transform: translateX(
+    calc(var(--tab-index) * 126px)
+  );
+
+  transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+  .skills {
+    width: 120px;
+    box-sizing: border-box;
+
+    color: $text-muted;
+    padding: 10px 20px;
+    position: relative;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    background: transparent;
+    font-family: $font-body;
+    border: none;
+    outline: none;
+    border-radius: 999px;
+
+    z-index: 1;
+
+    transition: color 0.2s ease;
+
+    &.highlighted {
+      color: $bg-ink;
+    }
+  }
+}
+
+    .tab-content {
+      width: 100%;
+      animation: slideInFromRight 0.45s ease-out;
+    }
+
+    @keyframes slideInFromRight {
+      0% {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    // ------------------------------ skills tab ------------------------------
+    .skills-icons-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 1.75rem;
+      column-gap: 2.5rem;
+      width: 100%;
+
+      .skill-icon {
+        display: grid;
+        grid-template-columns: 46px 1fr;
+        grid-template-rows: auto auto;
+        align-items: center;
+        column-gap: 1rem;
+        row-gap: 6px;
+
+        .icon-circle {
+          grid-row: 1 / span 2;
+          flex-shrink: 0;
+          width: 46px;
+          height: 46px;
+          border-radius: 12px;
+          background: rgba($text-light, 0.05);
+          border: 1px solid rgba($text-light, 0.08);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .icon {
+            font-size: 1.25rem;
+            color: var(--skill-color, $accent-teal);
+          }
+        }
+
+        .skill-meta {
+          grid-column: 2;
+          display: flex;
+          justify-content: space-between;
+          font-family: $font-body;
+          font-size: 0.95rem;
+          font-weight: 600;
+
+          .skill-name {
+            color: $text-light;
+          }
+
+          .skill-percent {
+            font-family: $font-mono;
+            color: $text-muted;
+          }
+        }
+
+        .skill-bar {
+          grid-column: 2;
+          height: 6px;
+          border-radius: 999px;
+          background: rgba($text-light, 0.08);
+          overflow: hidden;
+
+          .skill-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--skill-color, $accent-teal);
+            transition: width 0.2s linear;
+          }
+        }
+      }
+    }
+
+    // -------------------------- experience / education --------------------------
+    .experience-container,
+    .education-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      width: 100%;
+      row-gap: 2.25rem;
+      column-gap: 3rem;
+    }
+
+    .experience-item,
+    .education-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding-left: 22px;
+      border-left: 2px solid rgba($text-light, 0.1);
+
+      .timeline-dot {
+        position: absolute;
+        top: 4px;
+        left: -7px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: $bg-ink;
+        border: 2px solid $accent-amber;
+      }
+
+      .experience-period,
+      .education-period {
+        font-family: $font-mono;
+        font-size: 0.9rem;
+        color: $accent-amber;
+      }
+
+      .experience-company,
+      .education-company {
+        font-family: $font-body;
+        font-size: 0.95rem;
+        color: $text-muted;
+        line-height: 1.4;
+      }
+
+      .experience-position,
+      .education-position {
+        font-family: $font-display;
+        font-weight: 600;
+        font-size: 1.2rem;
+        color: $text-light;
+      }
+    }
+  }
+
+  // -------------------------------- stats strip --------------------------------
+  .numbers-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 5rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba($text-light, 0.08);
+
+    .number-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border-radius: $radius-md;
+      background: rgba($text-light, 0.03);
+      border: 1px solid rgba($text-light, 0.06);
+      transition: $transition-normal;
+
+      &:hover {
+        border-color: rgba($accent-teal, 0.4);
+        transform: translateY(-3px);
+      }
+
+      .number {
+        font-family: $font-display;
+        font-size: clamp(2rem, 3vw, 2.6rem);
+        font-weight: 600;
+        color: $accent-amber;
+      }
+
+      .number-label {
+        margin-top: 6px;
+        font-family: $font-mono;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 0.75rem;
+        color: $text-muted;
+      }
+    }
+  }
+
+  // ------------------------------ certificates modal ------------------------------
+  .certificates-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-content {
+      position: relative;
+      background: $bg-surface;
+      color: $text-light;
+      padding: 2.5rem 2rem;
+      border-radius: $radius-lg;
+      border: 1px solid rgba($text-light, 0.08);
+      max-width: 900px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      z-index: 1001;
+      box-shadow: $shadow-lg;
+
+      .modal-eyebrow {
+        font-family: $font-mono;
+        font-size: 0.8rem;
+        color: $accent-amber;
+        margin: 0 0 6px;
+      }
+
+      h3 {
+        font-family: $font-display;
+        font-size: 2rem;
+        font-weight: 600;
+        margin: 0 0 0.5rem;
+      }
+
+      .certificates-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .certificate-item {
+        border: 1px solid rgba($text-light, 0.1);
+        border-radius: $radius-md;
+        overflow: hidden;
+        background: $bg-surface-2;
+
+        .certificate-image-container {
+          overflow: hidden;
+        }
+
+        img {
+          border-bottom: 1px solid rgba($text-light, 0.1);
+          width: 100%;
+          height: auto;
+          display: block;
+          object-fit: cover;
+          transition: transform 0.3s ease;
+
+          &:hover {
+            transform: scale(1.05);
+          }
+        }
+
+        .certificate-info {
+          padding: 1rem 1.25rem 1.25rem;
+
+          h4 {
+            font-family: $font-body;
+            font-weight: 700;
+            margin: 0 0 0.4rem;
+            font-size: 1.05rem;
+          }
+
+          p,
+          span {
+            font-family: $font-body;
+            margin: 0.2rem 0;
+            font-size: 0.9rem;
+            color: $text-muted;
+          }
+        }
+      }
+    }
+
+    .close-button {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: rgba($text-light, 0.06);
+      border: 1px solid rgba($text-light, 0.12);
+      border-radius: 30%;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      transition: border-radius 0.3s ease, border-color $transition-normal, background-color $transition-normal;
+      z-index: 1002;
+
+      svg {
+        width: 1rem;
+        height: 1rem;
+        color: $text-light;
+        transition: color $transition-normal;
+      }
+
+      &:hover {
+        border-radius: 50%;
+        border-color: $accent-amber;
+        background: rgba($accent-amber, 0.12);
+
+        svg {
+          color: $accent-amber;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 868px) {
+  .skills-page {
+    padding: 3rem 1.5rem;
+
+    .skill-row {
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .skills-container {
+      max-width: 100%;
+    }
+
+    .right-section {
+      max-width: 100%;
+    }
+
+    .skills-icons-container {
+      grid-template-columns: 1fr;
+    }
+
+    .experience-container,
+    .education-container {
+      grid-template-columns: 1fr;
+    }
+
+    .numbers-container {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 3rem;
+    }
+
+    .certificates-modal {
+      padding: 1rem;
+
+      .modal-content {
+        padding: 1.5rem 1.25rem;
+
+        .certificates-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-page {
+    .eyebrow,
+    .skills-heading,
+    .expert,
+    .certificate,
+    .right-section {
+      transition: opacity 0.4s ease !important;
+      transform: none !important;
+    }
+
+    .tab-content {
+      animation: none !important;
+    }
+
+    .close-button {
+      transition: border-color 0.2s ease, background-color 0.2s ease, border-radius 0.2s ease !important;
+    }
+  }
+}
