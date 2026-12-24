@@ -49,7 +49,6 @@ const CategoryRail = ({ items, variant, onOpenItem }) => {
     return () => window.removeEventListener('resize', updateRailState);
   }, [updateRailState]);
 
-
   useEffect(() => {
     const el = trackRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
