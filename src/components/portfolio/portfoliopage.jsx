@@ -328,7 +328,7 @@ const PortfolioPage = () => {
       title: 'Vegis (A E-commerce Website)',
       category: 'Web',
       image: '/images/portfolio/vegis.png',
-      video: '/videos/bazar.mp4',
+      video: '/videos/vegis.mov',
       link: 'https://bazar-to-ghar.vercel.app/',
       description: 'A modern and responsive e-commerce website built for an online fruits and vegetables store. The platform allows customers to browse fresh produce, explore product details, manage their shopping cart, and place orders through a simple and user-friendly interface.',
       points: [
