@@ -347,7 +347,7 @@ const PortfolioPage = () => {
       title: 'Forno (A E-commerce Website)',
       category: 'Web',
       image: '/images/portfolio/forno.png',
-      video: '/videos/bazar.mp4',
+      video: '/videos/forno.mp4',
       link: 'https://forno-sigma.vercel.app/',
       description: 'A modern full-stack pizza delivery and inventory management platform where customers can explore pizza varieties, customize their own pizzas, place orders, and make secure test payments. The platform also provides an admin dashboard for managing orders, menu items, inventory, and stock notifications.',
       points: [
