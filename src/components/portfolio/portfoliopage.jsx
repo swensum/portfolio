@@ -278,6 +278,7 @@ const PortfolioPage = () => {
       category: 'Web',
       image: '/images/portfolio/felix.png',
       video: '/videos/Untitled1.mov',
+      link: 'https://project-neon-ten.vercel.app/',
       description: 'I have developed the frontend of an education consultancy website.',
       points: [
         'Built with fast performance and a modular component-based architecture.',
