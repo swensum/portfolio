@@ -88,6 +88,8 @@ A fruit and vegetable e-commerce application designed to provide a convenient on
 
 **Tech Stack:** React, Vite, Firebase, SCSS.
 
+🔗 [Live Demo](https://bazar-to-ghar.vercel.app/)
+
 ---
 
 ### 🏠 3. Devansh Suppliers – Hardware E-commerce
@@ -103,6 +105,7 @@ An e-commerce website designed for a hardware and architectural fittings supplie
 
 **Tech Stack:** Flutter, Firebase Authentication, Cloud Firestore, Cloudinary.
 
+🔗 [Live Demo](https://devansh-supplers.web.app/)
 ---
 
 ## ✨ Portfolio Features
@@ -118,81 +121,6 @@ An e-commerce website designed for a hardware and architectural fittings supplie
 - ⭐ Testimonials and contact sections.
 - 📱 Responsive design for different screen sizes.
 
----
-
-## ⚙️ Getting Started
-
-Follow these steps to run the portfolio locally.
-
-### Prerequisites
-
-- Node.js
-- npm
-- Git
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/swensum/portfolio.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
-cd portfolio
-```
-
-### 3. Install dependencies
-
-```bash
-npm install
-```
-
-### 4. Start the development server
-
-```bash
-npm run dev
-```
-
-Open the local URL provided by Vite in your browser.
-
-### 5. Build for production
-
-```bash
-npm run build
-```
-
-### 6. Preview the production build
-
-```bash
-npm run preview
-```
-
----
-
-## 📂 Project Overview
-
-```text
-portfolio/
-├── public/
-│   ├── images/
-│   ├── audio/
-│   └── videos/
-├── src/
-│   ├── components/
-│   ├── assets/
-│   ├── pages/
-│   ├── contexts/
-│   ├── hooks/
-│   ├── store/
-│   ├── utils/
-│   ├── App.tsx
-│   └── main.tsx
-├── index.html
-├── package.json
-├── vite.config.ts
-└── README.md
-```
 
 ---
 
