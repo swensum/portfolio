@@ -309,7 +309,7 @@ const PortfolioPage = () => {
       title: 'Devansh Suppliers (A Web Application)',
       category: 'Web',
       image: '/images/portfolio/devansh.png',
-      video: '/videos/devansh.mov',
+      video: '/videos/devansh.mp4',
       link: 'https://devansh-supplers.web.app/',
       description: 'A modern, responsive e-commerce website developed for Devansh Suppliers, a hardware and kitchen accessories business. The platform provides customers with an easy way to explore products, view detailed product information, and get in touch with the business.',
       points: [
